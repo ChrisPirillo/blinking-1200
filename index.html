@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- SEO: Character Set and Viewport -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- SEO: Core Meta Tags -->
+    <title>Blinking 12:00 - A Retro Digital Clock Experience</title>
+    <meta name="description" content="Remember the old VCRs and digital clocks perpetually flashing 12:00? Relive that retro nostalgia with this simple, full-screen blinking clock animation.">
+    <meta name="keywords" content="blinking 12:00, retro clock, digital clock, vcr, nostalgia, 90s, 80s, animation">
+    <meta name="author" content="Chris Pirillo">
+    <link rel="canonical" href="https://pirillo.com/arcade/blinking-1200.html">
+
+    <!-- SEO: Open Graph / Facebook Card Meta Tags -->
+    <meta property="og:title" content="Blinking 12:00 - A Retro Digital Clock Experience">
+    <meta property="og:description" content="Relive the retro nostalgia of a VCR or digital clock perpetually flashing 12:00.">
+    <meta property="og:image" content="https://pirillo.com/arcade/images/blinking-1200.png">
+    <meta property="og:url" content="https://pirillo.com/arcade/blinking-1200.html">
+    <meta property="og:type" content="website">
+
+    <!-- SEO: Twitter Card Meta Tags -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Blinking 12:00 - A Retro Digital Clock Experience">
+    <meta name="twitter:description" content="Relive the retro nostalgia of a VCR or digital clock perpetually flashing 12:00.">
+    <meta name="twitter:image" content="https://pirillo.com/arcade/images/blinking-1200.png">
+    <meta name="twitter:creator" content="@ChrisPirillo">
+
+    <!-- Performance: Preconnect to critical third-party origins -->
+    <link rel="preconnect" href="https://cdn.tailwindcss.com">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://www.googletagmanager.com">
+
+    <!-- Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-1CQ4D3VQ3L"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-1CQ4D3VQ3L');
+    </script>
+
+    <!-- Stylesheets -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Core Vitals: Inline critical CSS to prevent FOUC and CLS. -->
+    <style>
+        /* Base layout and animation styles */
+        body {
+            /* Start with the body invisible and prepare for a smooth fade-in */
+            opacity: 0;
+            transition: opacity 0.4s ease-in;
+            /* Prevent text selection and change cursor */
+            user-select: none;
+            cursor: default;
+        }
+        /* This class is added by JS after everything is loaded to ensure a smooth transition */
+        body.is-loaded {
+            opacity: 1;
+        }
+
+        @keyframes blink {
+            0%, 49% { opacity: 1; }
+            50%, 100% { opacity: 0; }
+        }
+        .blinking {
+            animation: blink 1.2s infinite;
+        }
+    </style>
+
+    <!-- SEO: JSON-LD Structured Data for enhanced search results -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "name": "Blinking 12:00",
+      "description": "A full-screen, retro-style digital clock perpetually blinking 12:00, reminiscent of old VCRs.",
+      "url": "https://pirillo.com/arcade/blinking-1200.html",
+      "author": {
+        "@type": "Person",
+        "name": "Chris Pirillo",
+        "url": "https://chris.pirillo.com/"
+      },
+      "image": "https://pirillo.com/arcade/images/blinking-1200.png",
+      "keywords": "blinking 12:00, retro clock, digital clock, vcr, nostalgia, 90s, 80s, animation"
+    }
+    </script>
+</head>
+<body class="h-screen w-screen flex items-center justify-center overflow-hidden">
+
+    <!-- SEO: Use of <main> tag for primary content -->
+    <main>
+        <section aria-label="Blinking digital clock display">
+            <div class="time blinking text-[25vw] sm:text-[20vw] md:text-[18vw] leading-none" role="timer" aria-live="off">
+                <span>12</span><span class="colon" aria-hidden="true">:</span><span>00</span>
+            </div>
+        </section>
+    </main>
+
+    <!-- JAVASCRIPT IS UNCHANGED AS PER REQUIREMENTS -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // A highly curated list of bitmap/pixel fonts for a true retro feel.
+            const fonts = [
+                'Press Start 2P', 
+                'VT323', 
+                'Silkscreen', 
+                'Pixelify Sans', 
+                'DotGothic16',
+                'Micro 5',
+                'Tiny5',
+                'Jersey 10',
+                'Jersey 15',
+                'Jersey 20'
+            ];
+
+            // --- COLOR CONVERSION AND GENERATION HELPERS ---
+
+            function getRandomHexColor() {
+                const randomColor = Math.floor(Math.random() * 16777215).toString(16);
+                return `#${randomColor.padStart(6, '0')}`;
+            }
+
+            function hexToRgb(hex) {
+                let r = 0, g = 0, b = 0;
+                hex = hex.replace(/^#/, '');
+                if (hex.length === 3) {
+                    r = parseInt(hex[0] + hex[0], 16);
+                    g = parseInt(hex[1] + hex[1], 16);
+                    b = parseInt(hex[2] + hex[2], 16);
+                } else if (hex.length === 6) {
+                    r = parseInt(hex.substring(0, 2), 16);
+                    g = parseInt(hex.substring(2, 4), 16);
+                    b = parseInt(hex.substring(4, 6), 16);
+                }
+                return { r, g, b };
+            }
+
+            function rgbToHsl({ r, g, b }) {
+                r /= 255; g /= 255; b /= 255;
+                let max = Math.max(r, g, b), min = Math.min(r, g, b);
+                let h, s, l = (max + min) / 2;
+                if (max == min) {
+                    h = s = 0; // achromatic
+                } else {
+                    let d = max - min;
+                    s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+                    switch (max) {
+                        case r: h = (g - b) / d + (g < b ? 6 : 0); break;
+                        case g: h = (b - r) / d + 2; break;
+                        case b: h = (r - g) / d + 4; break;
+                    }
+                    h /= 6;
+                }
+                return { h, s, l };
+            }
+
+             function hslToRgb({ h, s, l }) {
+                let r, g, b;
+                if (s == 0) {
+                    r = g = b = l; // achromatic
+                } else {
+                    const hue2rgb = (p, q, t) => {
+                        if (t < 0) t += 1;
+                        if (t > 1) t -= 1;
+                        if (t < 1 / 6) return p + (q - p) * 6 * t;
+                        if (t < 1 / 2) return q;
+                        if (t < 2 / 3) return p + (q - p) * (2 / 3 - t) * 6;
+                        return p;
+                    };
+                    const q = l < 0.5 ? l * (1 + s) : l + s - l * s;
+                    const p = 2 * l - q;
+                    r = hue2rgb(p, q, h + 1 / 3);
+                    g = hue2rgb(p, q, h);
+                    b = hue2rgb(p, q, h - 1 / 3);
+                }
+                return { r: Math.round(r * 255), g: Math.round(g * 255), b: Math.round(b * 255) };
+            }
+
+            function rgbToHex({ r, g, b }) {
+                return "#" + ((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1).padStart(6, '0');
+            }
+
+            // --- MAIN LOGIC ---
+
+            async function generateStyle() {
+                const body = document.body;
+                try {
+                    // 1. Pick a random font
+                    const randomFontName = fonts[Math.floor(Math.random() * fonts.length)];
+                    const formattedFontName = randomFontName.replace(/ /g, '+');
+
+                    // 2. Create and append the font link. Use `display=block` to prevent FOUT.
+                    const fontLink = document.createElement('link');
+                    fontLink.href = `https://fonts.googleapis.com/css2?family=${formattedFontName}:wght@400;700&display=block`;
+                    fontLink.rel = 'stylesheet';
+                    document.head.appendChild(fontLink);
+                
+                    // 3. Use the modern Font Loading API to wait for the font to be ready
+                    await document.fonts.load(`1em "${randomFontName}"`);
+
+                    // 4. Once font is loaded, generate colors and apply styles
+                    const bgColorHex = getRandomHexColor();
+                    const bgColorHsl = rgbToHsl(hexToRgb(bgColorHex));
+
+                    const textLightness = bgColorHsl.l > 0.5 ? Math.max(0, bgColorHsl.l - 0.5) : Math.min(1, bgColorHsl.l + 0.5);
+                    const textColorHsl = { h: bgColorHsl.h, s: bgColorHsl.s, l: textLightness };
+                    const textColorHex = rgbToHex(hslToRgb(textColorHsl));
+
+                    const shadowLightness = bgColorHsl.l > 0.5 ? Math.max(0, bgColorHsl.l - 0.15) : Math.min(1, bgColorHsl.l + 0.15);
+                    const shadowHsl = {...bgColorHsl, l: shadowLightness};
+                    const shadowRgb = hslToRgb(shadowHsl);
+                    const shadowCss = `rgba(${shadowRgb.r}, ${shadowRgb.g}, ${shadowRgb.b}, 0.5)`;
+
+                    // Apply all styles
+                    const timeDiv = document.querySelector('.time');
+                    body.style.fontFamily = `'${randomFontName}', monospace`;
+                    body.style.backgroundColor = bgColorHex;
+                    body.style.color = textColorHex;
+                    timeDiv.style.textShadow = `3px 3px 0px ${shadowCss}`;
+
+                } catch (err) {
+                    console.error('Font could not be loaded:', err);
+                    // Apply fallback styles if the font fails
+                    body.style.fontFamily = 'monospace';
+                    body.style.backgroundColor = '#000000';
+                    body.style.color = '#FFFFFF';
+                } finally {
+                    // CRITICAL: Make the body visible by adding the class for a fade-in effect
+                    body.classList.add('is-loaded');
+                }
+            }
+
+            generateStyle();
+        });
+    </script>
+</body>
+</html>
